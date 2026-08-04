@@ -45,10 +45,8 @@ An intelligent healthcare web application that predicts the optimal drug dosage 
 Drug-Dosage-Control-System/
 │── static/
 │── templates/
-│── models/
-│── dataset/
 │── app.py
-│── requirements.txt
+│── main.py
 │── README.md
 ```
 
@@ -68,22 +66,11 @@ git clone https://github.com/yourusername/drug-dosage-control-system.git
 cd drug-dosage-control-system
 ```
 
-### Install dependencies
+
+### Run the application after installing all required dependencies and configuring the database successfully
 
 ```bash
-pip install -r requirements.txt
-```
-
-### Configure Database
-
-- Install MySQL.
-- Create a database.
-- Update database credentials in the project configuration.
-
-### Run the application
-
-```bash
-python app.py
+python main.py
 ```
 
 ---
@@ -109,11 +96,7 @@ python app.py
 
 ## 📸 Screenshots
 
-> Add screenshots of:
-- Home Page
-- Prediction Page
-- Result Page
-- Hospital Locator
+
 
 ---
 
