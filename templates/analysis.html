@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Drug Dosage Control System</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <style>
+    body {
+      padding-top: 56px;
+      padding-bottom: 70px;
+    }
+    .dosage-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    .dosage-table th,
+    .dosage-table td {
+      padding: 10px;
+      text-align: center;
+      border: 1px solid #dee2e6;
+    }
+
+    .dosage-table th {
+      background-color: #007bff;
+      color: #fff;
+    }
+
+    .dosage-table tbody tr:nth-child(even) {
+      background-color: #f8f9fa;
+    }
+
+    .dosage-table tbody tr:hover {
+      background-color: #e2e6ea;
+    }
+  </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+          <a class="navbar-brand" href="#">Drug Dosage System</a>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="about">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="services">Services</a></li>
+                <li class="nav-item"><a class="nav-link" href="resources">Resources</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact">Contact</a></li>
+            </ul>
+            <div class="navbar-text">
+              <div class="dropdown">
+                <img src="{{ url_for('static', filename='User.png') }}" alt="User Profile" class="rounded-circle" width="30" height="30">
+                <button class="btn btn-secondary dropdown-toggle" type="button" id="userDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    {{user.username}}
+                </button>
+                <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userDropdown">
+                    <a class="dropdown-item" href="healthprofile" style="color: black;">My Health Profile</a>
+                    <a class="dropdown-item" href="find" style="color: black;">Find Hospitals</a>
+                    <a class="dropdown-item" href="predict" style="color: black;">Predict Drug</a>
+                    <a class="dropdown-item" href="/logout" style="color: black;">Logout</a>
+                  </div>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </header>
+  <div class="container mt-5">
+    <h2 class="text-center">Drug Analysis</h2>
+
+    <!-- Detailed analysis section -->
+    <div class="row">
+      <div class="col-md-6">
+        <h4>Detailed Analysis of Predicted Drug</h4>
+        <!-- Add detailed analysis content here -->
+        <h4>Predicted Drug: {{drug}}</h4>
+        <div class="row mt-5">
+            <div class="col-md-6">
+              <h4>Conditions for Predicted Drug</h4>
+              <div id="conditions"></div>
+            </div>
+          </div>
+      </div>
+
+      <!-- Graph section -->
+      <div class="col-md-6">
+        <h4>Dosage Graph for Predicted Drug</h4>
+        <input type="hidden" name="drug_id" id="drug_id" value="{{drug_id}}">
+        <canvas id="dosageChart"></canvas>
+      </div>
+    </div>
+</div>
+    <div class="row mt-5">
+      <div class="col-md-6">
+        <h4>Dosage Table for Predicted Drug</h4>
+        <div id="dosageTable"></div>
+      </div>
+    </div>
+
+
+  <footer class="bg-dark text-white text-center py-2 fixed-bottom">
+    <p>&copy; 2024 Drug Dosage Control System</p>
+  </footer>
+
+  <!-- Include Chart.js library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.7.0/chart.min.js"></script>
+  <!-- Script for generating dosage graph -->
+  <script>
+    const dosages = {{dosage_data|tojson|safe}}
+    const conditions = {{conditions_data|tojson|safe}}
+    // Sample data for dosage graph
+    const index = document.getElementById('drug_id').value;
+    const dosageData = {
+      labels: ['0-5 yrs', '6-12 yrs', 'above 13 yrs'],
+      datasets: [{
+        label: 'Dosage (mg)',
+        data: dosages[index], // Sample dosages, replace with actual data
+        backgroundColor: [
+          'rgba(255, 99, 132, 0.2)',
+          'rgba(54, 162, 235, 0.2)',
+          'rgba(255, 206, 86, 0.2)'
+        ],
+        borderColor: [
+          'rgba(255, 99, 132, 1)',
+          'rgba(54, 162, 235, 1)',
+          'rgba(255, 206, 86, 1)'
+        ],
+        borderWidth: 1
+      }]
+    };
+
+    // Generate dosage graph
+    var ctx = document.getElementById('dosageChart').getContext('2d');
+    var myChart = new Chart(ctx, {
+      type: 'bar',
+      data: dosageData,
+      options: {
+        scales: {
+          y: {
+            beginAtZero: true
+          }
+        }
+      }
+    });
+
+    const dosageTableData = dosages[document.getElementById('drug_id').value];
+    const dosageTableDiv = document.getElementById('dosageTable');
+
+    // Create the table HTML dynamically
+    let tableHTML = '<table class="table dosage-table" style="margin-left: 20px;"><thead><tr><th>Age Group</th><th>Dosage (mg)</th></tr></thead><tbody>';
+    dosageTableData.forEach((dosage, index) => {
+      tableHTML += `<tr><td>${index === 0 ? '0-5 yrs' : index === 1 ? '6-12 yrs' : 'above 13 yrs'}</td><td>${dosage}</td></tr>`;
+    });
+    tableHTML += '</tbody></table>';
+
+    // Add the table HTML to the div
+    dosageTableDiv.innerHTML = tableHTML;
+
+    const conditionsTableData = conditions[document.getElementById('drug_id').value];
+    const conditionsTableDiv = document.getElementById('conditions');
+
+    // Create the table HTML dynamically
+    let conditiontableHTML = '<table class="table dosage-table" style="width: 200%"><thead><tr><th>Diabetes</th><th>Blood Pressure</th><th>Heart Problem</th><th>Pregnant</th></tr></thead><tbody>';
+
+    // Function to generate the HTML for the status cell
+function getStatusHTML(value) {
+    if (value === 1) {
+        return '<td><span style="color:green"><b>&#10003;</b></span></td>'; // Green tick for 1
+    } else {
+        return '<td><span style="color:red"><b>&#10007;</b></span></td>';    // Red cross mark for 0
+    }
+}
+conditiontableHTML += '<tr>';
+for (const value of conditionsTableData) {
+    conditiontableHTML += getStatusHTML(value);
+}
+conditiontableHTML += '</tr>';
+    //conditiontableHTML += `<tr><td>${conditionsTableData[0]}</td><td>${conditionsTableData[1]}</td><td>${conditionsTableData[2]}</td><td>${conditionsTableData[3]}</td></tr>`;
+    conditiontableHTML += '</tbody></table>';
+
+    // Add the table HTML to the div
+    conditionsTableDiv.innerHTML = conditiontableHTML;
+  </script>
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.2/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

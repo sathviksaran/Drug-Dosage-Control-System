@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Resources - Drug Dosage Control System</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <style>
+    body {
+      padding-top: 56px;
+      padding-bottom: 70px;
+    }
+  </style>
+</head>
+<body style="background-image:url('/static/freestocks-nss2eRzQwgw-unsplash.jpg');">
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+      <a class="navbar-brand" href="#">Drug Dosage System</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="services">Services</a></li>
+          <li class="nav-item active"><a class="nav-link" href="resources">Resources</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact">Contact</a></li>
+        </ul>
+        <div class="navbar-text">
+          <div class="dropdown">
+            {% if user == None %}
+            <img src="{{ url_for('static', filename='User.png') }}" alt="User Profile" class="rounded-circle" width="30" height="30">
+        {% else %}
+            <img src="{{ url_for('static', filename='uploads/' + user + '.jpg') }}" alt="User Profile" class="rounded-circle" width="30" height="30">
+        {% endif %}            <button class="btn btn-secondary dropdown-toggle" type="button" id="userDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              {% if user == None %}
+              User
+            {% else %}
+              {{ user }}
+            {% endif %}
+            </button>
+            {% if user != None %}
+            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userDropdown">
+              <a class="dropdown-item" href="healthprofile" style="color: black;">My Health Profile</a>
+              <a class="dropdown-item" href="find" style="color: black;">Find Hospitals</a>
+              <a class="dropdown-item" href="predict" style="color: black;">Predict Drug</a>
+              <a class="dropdown-item" href="logout" style="color: black;">Logout</a>
+            </div>
+          {% endif %}
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <section class="container mt-5">
+    <h2 class="text-center">Resources</h2>
+    <p class="text-center">Explore the following resources for more information on drug dosage control and related topics.</p>
+  </section>
+
+  <section class="container mt-5">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="card mb-4">
+          <img src="resource1.jpg" class="card-img-top" alt="Resource 1">
+          <div class="card-body">
+            <h5 class="card-title">Research Papers</h5>
+            <p class="card-text">Access published research papers and studies on drug dosage optimization and reinforcement learning in healthcare.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card mb-4">
+          <img src="resource2.jpg" class="card-img-top" alt="Resource 2">
+          <div class="card-body">
+            <h5 class="card-title">Educational Videos</h5>
+            <p class="card-text">Watch informative videos that explain the principles of drug dosage control, machine learning in healthcare, and personalized medicine.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card mb-4">
+          <img src="resource3.jpg" class="card-img-top" alt="Resource 3">
+          <div class="card-body">
+            <h5 class="card-title">Webinars</h5>
+            <p class="card-text">Participate in webinars hosted by experts in the field, discussing the latest advancements in drug dosage optimization and healthcare technology.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card mb-4">
+          <img src="resource4.jpg" class="card-img-top" alt="Resource 4">
+          <div class="card-body">
+            <h5 class="card-title">Industry Reports</h5>
+            <p class="card-text">Explore industry reports providing insights into trends, challenges, and opportunities in the field of drug dosage control and healthcare technology.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card mb-4">
+          <img src="resource5.jpg" class="card-img-top" alt="Resource 5">
+          <div class="card-body">
+            <h5 class="card-title">Online Courses</h5>
+            <p class="card-text">Enroll in online courses covering topics such as machine learning in healthcare, personalized medicine, and adaptive drug dosage strategies.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card mb-4">
+          <img src="resource6.jpg" class="card-img-top" alt="Resource 6">
+          <div class="card-body">
+            <h5 class="card-title">Podcasts</h5>
+            <p class="card-text">Listen to podcasts featuring discussions and interviews with experts in the field, providing valuable insights into drug dosage optimization.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer fixed-bottom bg-dark text-white text-center py-2">
+    <p>&copy; 2024 Drug Dosage Control System</p>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.2/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

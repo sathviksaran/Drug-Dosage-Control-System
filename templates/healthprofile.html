@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Health Profile - Drug Dosage Control System</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <style>
+    body {
+      padding-top: 56px;
+      padding-bottom: 70px;
+    }
+  </style>
+</head>
+<body style="background-image:url('/static/freestocks-nss2eRzQwgw-unsplash.jpg');">
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+      <a class="navbar-brand" href="#">Drug Dosage System</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="services">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="resources">Resources</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact">Contact</a></li>
+        </ul>
+        <div class="navbar-text">
+          <div class="dropdown">
+            <img src="{{ url_for('static', filename='uploads/' + user.username + '.jpg') }}" alt="User Profile" class="rounded-circle" width="30" height="30">
+            <button class="btn btn-secondary dropdown-toggle" type="button" id="userDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              {{user.username}}
+            </button>
+            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userDropdown">
+              <a class="dropdown-item" href="healthprofile" style="color: black;">My Health Profile</a>
+              <a class="dropdown-item" href="find" style="color: black;">Find Hospitals</a>
+              <a class="dropdown-item" href="predict" style="color: black;">Predict Drug</a>
+              <a class="dropdown-item" href="logout" style="color: black;">Logout</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <div class="container mt-5">
+    <h2>Hi {{user.username}}! Enter your health details</h2>
+    <form action="/healthprofile" method="post" enctype="multipart/form-data">
+      <div class="form-group">
+        <label for="avatar">Upload Avatar</label>
+        <input type="file" name="avatar" class="form-control-file" accept="image/*">
+        <small class="form-text text-muted">Please upload an image file (jpg, jpeg, png, gif).</small>
+      </div>
+      <div class="form-group">
+        <label for="fullname">Full Name</label>
+        <input type="text" name="fullname" class="form-control" placeholder="Full Name" value="{{ user.username }}" readonly>
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" name="email" class="form-control" placeholder="Email" value="{{ user.email }}" readonly>
+      </div>
+      <div class="form-group">
+        <label for="mobile">Mobile Number</label>
+        <input type="tel" name="mobile" class="form-control" placeholder="Mobile Number" value="{{ user.mobile }}" required>
+      </div>
+      <div class="form-group">
+        <label for="place">Place</label>
+        <input type="text" name="place" class="form-control" placeholder="Place" value="{{profile.place}}" required>
+      </div>
+      <div class="form-group">
+        <label for="age">Age</label>
+        <input type="number" name="age" class="form-control" placeholder="Age" value="{{profile.age}}" required>
+      </div>
+      <div class="form-group">
+        <label for="height">Height(in cms)</label>
+        <input type="number" name="height" class="form-control" placeholder="Height(in cms)" value="{{profile.height}}" required>
+      </div>
+      <div class="form-group">
+        <label for="weight">Weight(in kgs)</label>
+        <input type="number" name="weight" class="form-control" placeholder="Weight(in kgs)" value="{{profile.weight}}" required>
+      </div>
+      <div class="form-group form-check">
+        <input type="checkbox" class="form-check-input" id="diabetes" name="diabetes" value="1" {% if profile.diabetes %}checked{% endif %}>
+        <label class="form-check-label" for="diabetes">Diabetes</label>
+      </div>
+      <div class="form-group form-check">
+        <input type="checkbox" class="form-check-input" id="bp" name="Blood pressure" value="1" {% if profile.blood_pressure %}checked{% endif %}>
+        <label class="form-check-label" for="bp">Blood Pressure</label>
+      </div>
+      <div class="form-group form-check">
+        <input type="checkbox" class="form-check-input" id="other" name="disease" value="{{profile.other_disease}}">
+        <label class="form-check-label" for="other">Other</label>
+      </div>
+      <div class="form-group">
+        <label for="other">Other Disease</label>
+        <input type="text" name="disesase" class="form-control" placeholder="Other Disease" required>
+      </div>
+      <div class="form-group">
+        <label for="address">Address</label>
+        <textarea name="address" class="form-control" placeholder="Address" rows="4" required>{{profile.address}}</textarea>
+      </div>
+      <div class="form-group">
+        <input type="submit" class="btn btn-primary" value="Save">
+      </div>
+    </form>
+  </div>
+  <div class="footer fixed-bottom bg-dark text-white text-center py-2">
+    <p>&copy; 2024 Drug Dosage Control System</p>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.2/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

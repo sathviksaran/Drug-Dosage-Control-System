@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>About Us - Drug Dosage Control System</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <style>
+    body {
+      padding-top: 56px;
+      padding-bottom: 70px;
+    }
+    
+  </style>
+</head>
+<body style="background-image:url('/static/freestocks-nss2eRzQwgw-unsplash.jpg');">
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+      <a class="navbar-brand" href="#">Drug Dosage System</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+          <li class="nav-item active"><a class="nav-link" href="about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="services">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="resources">Resources</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact">Contact</a></li>
+        </ul>
+        <div class="navbar-text">
+          <div class="dropdown">
+            {% if user == None %}
+            <img src="{{ url_for('static', filename='User.png') }}" alt="User Profile" class="rounded-circle" width="30" height="30">
+        {% else %}
+            <img src="{{ url_for('static', filename='uploads/' + user + '.jpg') }}" alt="User Profile" class="rounded-circle" width="30" height="30">
+        {% endif %}              <button class="btn btn-secondary dropdown-toggle" type="button" id="userDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              {% if user == None %}
+              User
+            {% else %}
+              {{ user }}
+            {% endif %}
+            </button>
+            {% if user != None %}
+            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userDropdown">
+              <a class="dropdown-item" href="healthprofile" style="color: black;">My Health Profile</a>
+              <a class="dropdown-item" href="find" style="color: black;">Find Hospitals</a>
+              <a class="dropdown-item" href="predict" style="color: black;">Predict Drug</a>
+              <a class="dropdown-item" href="logout" style="color: black;">Logout</a>
+            </div>
+          {% endif %}
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <section class="container mt-5">
+    <h2 class="text-center">About Us</h2>
+    <p class="text-center">Welcome to the Drug Dosage Control System, where we leverage reinforcement learning to optimize drug dosages within the immune system for better treatment outcomes.</p>
+    <p class="text-center">Our mission is to revolutionize healthcare by developing intelligent systems that adapt drug dosages based on individual patient responses, ensuring optimal treatment effectiveness and minimizing side effects.</p>
+  </section>
+
+  <section class="container mt-5">
+    <h2 class="text-center">Our Approach</h2>
+    <p class="text-center">We employ state-of-the-art machine learning algorithms, including reinforcement learning, to continuously analyze and adapt drug dosage strategies. Our approach is patient-centric, focusing on personalized treatment plans for enhanced patient outcomes.</p>
+  </section>
+
+  <section class="container mt-5">
+    <h2 class="text-center">Meet Our Team</h2>
+    <div class="row justify-content-center">
+      <div class="col-md-4 text-center">
+        <img src="{{ url_for('static', filename='User.png') }}" alt="User Profile" class="rounded-circle" width="30" height="30">
+        <h4>Dr. John Doe</h4>
+        <p>Lead Researcher</p>
+        <p>Dr. Doe is a leading expert in artificial intelligence and medical research. His pioneering work in adaptive drug dosage strategies has gained recognition in the healthcare industry.</p>
+      </div>
+      <div class="col-md-4 text-center">
+        <img src="{{ url_for('static', filename='User.png') }}" alt="User Profile" class="rounded-circle" width="30" height="30">
+        <h4>Dr. Jane Smith</h4>
+        <p>Medical Scientist</p>
+        <p>Dr. Smith specializes in immunology and pharmaceutical research. Her dedication to advancing patient-centric healthcare solutions has contributed significantly to our projects.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer fixed-bottom bg-dark text-white text-center py-2">
+    <p>&copy; 2024 Drug Dosage Control System</p>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.2/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
